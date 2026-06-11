@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"RepairQueue","type":"object","properties":{"id":{"type":"string"},"lane":{"type":"string"},"status":{"type":"string"}},"required":["id","lane","status"],"additionalProperties":true}

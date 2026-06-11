@@ -1,10 +1,10 @@
-use jekko_mcp::{identity, validate_identity};
+use jekko_shared::{identity, validate_identity};
 
 #[test]
 fn public_identity_contract_is_stable() {
     validate_identity().expect("identity validates");
     let (repo, role, profile) = identity();
-    assert_eq!(repo, "jekko-mcp");
+    assert_eq!(repo, "jekko-shared");
     assert!(!role.is_empty());
     assert!(!profile.is_empty());
 }

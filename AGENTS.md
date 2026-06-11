@@ -1,4 +1,4 @@
-# jekko-mcp Agent Instructions
+# jekko-shared Agent Instructions
 
 - Read `agent/JANKURAI_STANDARD.md` first.
 - Keep product behavior in Rust under `src/` with integration proof in `tests/`.

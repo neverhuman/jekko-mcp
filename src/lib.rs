@@ -1,15 +1,15 @@
-//! Identity and validation surface for the jekko-mcp split-family repository.
+//! Identity and validation surface for the jekko-shared split-family repository.
 
 use std::fmt;
 
 /// Canonical identity for this split-family checkout.
-pub const REPOSITORY: &str = "jekko-mcp";
+pub const REPOSITORY: &str = "jekko-shared";
 
 /// Role recorded in the split-family manifest.
-pub const ROLE: &str = "mcp";
+pub const ROLE: &str = "shared";
 
 /// Profile recorded in the split-family manifest.
-pub const PROFILE: &str = "rust-mcp";
+pub const PROFILE: &str = "rust-shared";
 
 /// Error type used by smoke tests and future repo-local validators.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -35,7 +35,7 @@ pub fn identity() -> (&'static str, &'static str, &'static str) {
 
 /// Validate the identity tuple against the manifest values compiled here.
 pub fn validate_identity() -> Result<(), SplitRepoError> {
-    if identity() == ("jekko-mcp", "mcp", "rust-mcp") {
+    if identity() == ("jekko-shared", "shared", "rust-shared") {
         Ok(())
     } else {
         Err(SplitRepoError::InvalidIdentity)
