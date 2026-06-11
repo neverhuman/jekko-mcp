@@ -1,17 +1,17 @@
 {
-  "report_fingerprint": "sha256:ec58d0a96212194232d0872dc5b96ac51fa6c7250b7e779bb3b6cb9e3a5d3e12",
-  "input_fingerprint": "sha256:896cc428974ea75a28490b6551f8fb47e1a92a0a4d1d11e17a64f3e448454f18",
+  "report_fingerprint": "sha256:f0f626c3cbeab54c33f3e9a3fddd6fbe5ab6a47248e8048688a07ad43fc18177",
+  "input_fingerprint": "sha256:f54f70a31bb267396dcf7a6384863b4ee2dbed8e6913b0a32bacc44432d2a2ba",
   "policy_fingerprint": "sha256:93b49ac0ba1aa78be3f9054b8f3c2e8c12e4a9ce4fd495fa425ae92f1b1a30d9",
   "manifest_fingerprints": {
-    "owner_map": "sha256:43fa39b51e64a6ab04220cbd3bf95a98bb652e9c5de99a76af2159bfd8a51e3b",
-    "test_map": "sha256:cfafc399780a6e31f7e19bafc5192751ff2acabc1161e93672705b97405c23d2",
+    "owner_map": "sha256:92ea712948aa46616933498f0bd2e6e1c5c23e92f30f15c7bba78da4a47e9f65",
+    "test_map": "sha256:238d54e41e27babcc19f8fe7c4006dc595a75887a2d78b17440942227b7a7f8e",
     "generated_zones": "sha256:4abfb477fffea6a8188770acedaa56ead313947c05c107b74a5644345354723e",
     "boundaries": "sha256:2a2cd2519c7873fb9dd1f7421225441e47f9aea1e38d1e48e8a4979bc63ea37c",
     "proof_lanes": "sha256:93f0fb25b35cda8ac7f89b97d578749c3dcca83d92605ae9abfea1c4f6b15293",
     "standard_version": "sha256:27e5d92b64d86aacffcf8461e47e810188bca4716aaa6a2d1f74140d65ad220e"
   },
   "dirty_worktree": true,
-  "generated_at": "1781216485",
+  "generated_at": "1781216977",
   "schema_url": "schemas/repo-score.schema.json",
   "standard": "jankurai",
   "standard_version": "0.9.0",
@@ -21,31 +21,29 @@
   "target_stack_id": "rust-ts-vite-react-postgres-bounded-python",
   "target_stack": "Rust core + TypeScript/React/Vite + PostgreSQL + generated contracts + exception-only Python AI/data service",
   "claimed_conformance_level": "HL3",
-  "observed_conformance_level": "HL2",
-  "conformance_decision": "block",
-  "conformance_blockers": [
-    "HLT-024-AGENT-TOOL-SUPPLY-GAP on .github/workflows/jankurai.yml"
-  ],
+  "observed_conformance_level": "HL3",
+  "conformance_decision": "pass",
+  "conformance_blockers": [],
   "repo": ".",
-  "run_id": "1781216485",
-  "started_at": "1781216485",
-  "elapsed_ms": 59,
+  "run_id": "1781216977",
+  "started_at": "1781216977",
+  "elapsed_ms": 60,
   "scope": {
     "mode": "full",
     "paths": []
   },
-  "score": 78,
-  "raw_score": 86,
+  "score": 89,
+  "raw_score": 89,
   "decision": {
     "status": "advisory",
     "minimum_score": 85,
     "passed": true,
-    "hard_findings": 1,
-    "soft_findings": 3,
+    "hard_findings": 0,
+    "soft_findings": 1,
     "ratchet": {
-      "baseline_score": 78,
+      "baseline_score": 89,
       "allowed_drop": 0,
-      "passed": false,
+      "passed": true,
       "score_delta": 0,
       "baseline_report_fingerprint": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
       "baseline_input_fingerprint": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
@@ -56,7 +54,7 @@
     }
   },
   "git": {
-    "head": "cf98bb1",
+    "head": "32ee313",
     "base": null,
     "changed_files": 0,
     "mode": "full",
@@ -80,9 +78,7 @@
     "paper_edition": "2026.05-ed8",
     "target_stack": "rust-ts-vite-react-postgres-bounded-python"
   },
-  "caps_applied": [
-    "agent-tool-supply-chain-gap"
-  ],
+  "caps_applied": [],
   "hard_rules": [
     {
       "id": "no-root-agent-instructions",
@@ -297,15 +293,17 @@
     {
       "name": "Contract and boundary integrity",
       "weight": 13,
-      "score": 98,
-      "weighted_points": 12.74,
+      "score": 100,
+      "weighted_points": 13.0,
       "evidence": [
         "contract surface found",
         "generated contract artifacts found",
         "polyglot boundary layout present",
         "boundary manifest present",
+        "machine-readable schemas present",
         "Rust typed boundary helpers found",
-        "all contract sources have generated zone entries"
+        "all contract sources have generated zone entries",
+        "schema/tooling contract posture is clean"
       ],
       "notes": []
     },
@@ -331,14 +329,15 @@
     {
       "name": "Security and supply-chain posture",
       "weight": 12,
-      "score": 80,
-      "weighted_points": 9.6,
+      "score": 86,
+      "weighted_points": 10.32,
       "evidence": [
         "lockfile present",
         "secret or dependency scan tooling found",
         "provenance/SBOM tooling found",
         "workflow linting tooling found",
         "security lane present",
+        "canonical security lane wrapper present",
         "agent-readiness audit gate found in CI",
         "rust bad-behavior advisory signals: 1",
         "secret scanning command is operational"
@@ -375,11 +374,12 @@
     {
       "name": "Observability and repair evidence",
       "weight": 8,
-      "score": 81,
-      "weighted_points": 6.48,
+      "score": 93,
+      "weighted_points": 7.44,
       "evidence": [
         "ops/observability directory present",
         "repair receipts or raw artifact language found",
+        "repair queue schema is present",
         "agent-friendly exception pattern found",
         "repair-hint and receipt convention are documented",
         "repair receipt guidance is documented"
@@ -389,12 +389,13 @@
     {
       "name": "Context economy and agent instructions",
       "weight": 7,
-      "score": 93,
-      "weighted_points": 6.51,
+      "score": 100,
+      "weighted_points": 7.0,
       "evidence": [
         "root `AGENTS.md` present",
         "root `AGENTS.md` stays short",
         "machine-readable routing artifacts present",
+        "thin IDE/agent adapters are present",
         "local instruction files present",
         "root README routes to the right docs",
         "core agent-readable docs present"
@@ -992,7 +993,7 @@
   "copy_code": {
     "schema_version": "1.1.0",
     "generated_by": "jankurai copy-code",
-    "generated_at": "2026-06-11T22:21:25.018511186+00:00",
+    "generated_at": "2026-06-11T22:29:37.865081662+00:00",
     "repo": ".",
     "auditor_version": "1.6.10",
     "status": "review",
@@ -1030,7 +1031,7 @@
       ]
     },
     "summary": {
-      "files_scanned": 58,
+      "files_scanned": 69,
       "files_considered": 2,
       "active_files": 2,
       "exact_file_classes": 0,
@@ -1329,54 +1330,6 @@
   "findings": [
     {
       "severity": "medium",
-      "category": "security",
-      "path": ".github/workflows/jankurai.yml",
-      "problem": "`Security and supply-chain posture` scored 80 below the standard floor of 85",
-      "agent_fix": "wire secret, dependency, provenance, and workflow scans into an operational CI lane",
-      "evidence": [
-        "lockfile present",
-        "secret or dependency scan tooling found",
-        "provenance/SBOM tooling found",
-        "workflow linting tooling found"
-      ],
-      "check_id": "HLT-016-SUPPLY-CHAIN-DRIFT:security",
-      "hardness": "soft",
-      "confidence": 0.76,
-      "evidence_kind": "workflow-command",
-      "rerun_command": "just security",
-      "fingerprint": "sha256:3e21704bc51e05ff9b3194cbc4eea62a77cce19f572ea9056e29ca3ce474c7bd",
-      "rule_id": "HLT-016-SUPPLY-CHAIN-DRIFT",
-      "tlr": "Security, secrets, agency",
-      "lane": "security",
-      "docs_url": "docs/audit-rubric.md#top-level-risk-mapping",
-      "owner": "ops"
-    },
-    {
-      "severity": "high",
-      "category": "security",
-      "path": ".github/workflows/jankurai.yml",
-      "problem": "agent tool or configuration trust surface requires supply-chain evidence",
-      "agent_fix": "pin and review agent tools, MCP servers, hooks, and rule files; keep untrusted tool output separate from trusted policy",
-      "evidence": [
-        "runs-on: ubuntu-latest"
-      ],
-      "check_id": "HLT-024-AGENT-TOOL-SUPPLY-GAP:security",
-      "hardness": "hard",
-      "confidence": 0.88,
-      "evidence_kind": "policy-manifest",
-      "rerun_command": "just security",
-      "fingerprint": "sha256:a0b183cccf351e772870fdea98ef049ff39ef4dae945f0e6a4dab65c82f50bd6",
-      "rule_id": "HLT-024-AGENT-TOOL-SUPPLY-GAP",
-      "tlr": "Security, secrets, agency",
-      "lane": "security",
-      "docs_url": "docs/audit-rubric.md#top-level-risk-mapping",
-      "owner": "ops",
-      "line": 18,
-      "matched_term": "agent tool supply",
-      "reason": "agent tool supply-chain changes alter execution authority"
-    },
-    {
-      "severity": "medium",
       "category": "proof",
       "path": "Justfile",
       "problem": "`Build speed signals` scored 80 below the standard floor of 85",
@@ -1398,30 +1351,6 @@
       "lane": "fast",
       "docs_url": "docs/testing.md",
       "owner": "workspace"
-    },
-    {
-      "severity": "medium",
-      "category": "observability",
-      "path": "docs/testing.md",
-      "problem": "`Observability and repair evidence` scored 81 below the standard floor of 85",
-      "agent_fix": "add structured errors, telemetry, and repair receipts that tell the next agent where to rerun proof",
-      "evidence": [
-        "ops/observability directory present",
-        "repair receipts or raw artifact language found",
-        "agent-friendly exception pattern found",
-        "repair-hint and receipt convention are documented"
-      ],
-      "check_id": "HLT-017-OPAQUE-OBSERVABILITY:observability",
-      "hardness": "soft",
-      "confidence": 0.76,
-      "evidence_kind": "repository-scan",
-      "rerun_command": "just score",
-      "fingerprint": "sha256:32a557e34c3317159b29be5db73dbff23f456d7ff2cff22b9363c020f56a593c",
-      "rule_id": "HLT-017-OPAQUE-OBSERVABILITY",
-      "tlr": "Repair",
-      "lane": "observability",
-      "docs_url": "agent/JANKURAI_STANDARD.md#repair-receipts",
-      "owner": "standard"
     }
   ],
   "agent_fix_queue": [
@@ -1434,36 +1363,6 @@
       "owner": "workspace",
       "task": "add fast deterministic build/test targets, caches, and narrow proof lanes for agent iteration",
       "why": "`Build speed signals` scored 80 below the standard floor of 85"
-    },
-    {
-      "path": "docs/testing.md",
-      "priority": "medium",
-      "rule_id": "HLT-017-OPAQUE-OBSERVABILITY",
-      "tlr": "Repair",
-      "lane": "observability",
-      "owner": "standard",
-      "task": "add structured errors, telemetry, and repair receipts that tell the next agent where to rerun proof",
-      "why": "`Observability and repair evidence` scored 81 below the standard floor of 85"
-    },
-    {
-      "path": ".github/workflows/jankurai.yml",
-      "priority": "high",
-      "rule_id": "HLT-024-AGENT-TOOL-SUPPLY-GAP",
-      "tlr": "Security, secrets, agency",
-      "lane": "security",
-      "owner": "ops",
-      "task": "pin and review agent tools, MCP servers, hooks, and rule files; keep untrusted tool output separate from trusted policy",
-      "why": "agent tool or configuration trust surface requires supply-chain evidence"
-    },
-    {
-      "path": ".github/workflows/jankurai.yml",
-      "priority": "medium",
-      "rule_id": "HLT-016-SUPPLY-CHAIN-DRIFT",
-      "tlr": "Security, secrets, agency",
-      "lane": "security",
-      "owner": "ops",
-      "task": "wire secret, dependency, provenance, and workflow scans into an operational CI lane",
-      "why": "`Security and supply-chain posture` scored 80 below the standard floor of 85"
     }
   ]
 }

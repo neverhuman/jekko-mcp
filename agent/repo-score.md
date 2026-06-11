@@ -7,15 +7,15 @@
 - Target stack ID: `rust-ts-vite-react-postgres-bounded-python`
 - Target stack: `Rust core + TypeScript/React/Vite + PostgreSQL + generated contracts + exception-only Python AI/data service`
 - Repo: `.`
-- Run ID: `1781216485`
-- Started at: `1781216485`
-- Elapsed: `59` ms
+- Run ID: `1781216977`
+- Started at: `1781216977`
+- Elapsed: `60` ms
 - Scope: `full`
-- Raw score: `86`
-- Final score: `78`
+- Raw score: `89`
+- Final score: `89`
 - Decision: `advisory`
 - Minimum score: `85`
-- Caps applied: `agent-tool-supply-chain-gap`
+- Caps applied: `none`
 
 ## Hard Rule Caps
 
@@ -48,7 +48,7 @@
 | `destructive-migration-risk` | 70 | no |
 | `authz-or-data-isolation-gap` | 78 | no |
 | `input-boundary-gap` | 78 | no |
-| `agent-tool-supply-chain-gap` | 78 | yes |
+| `agent-tool-supply-chain-gap` | 78 | no |
 | `release-readiness-gap` | 80 | no |
 | `missing-rust-property-or-integration-tests` | 82 | no |
 | `no-agent-friendly-exception-pattern` | 76 | no |
@@ -88,13 +88,13 @@
 | Dimension | Weight | Score | Weighted | Evidence |
 | --- | ---: | ---: | ---: | --- |
 | Ownership and navigation surface | 13 | 100 | 13.00 | root `AGENTS.md` present; owner map present |
-| Contract and boundary integrity | 13 | 98 | 12.74 | contract surface found; generated contract artifacts found |
+| Contract and boundary integrity | 13 | 100 | 13.00 | contract surface found; generated contract artifacts found |
 | Proof lanes and test routing | 12 | 100 | 12.00 | one-command setup/validation lane found; deterministic fast lane found |
-| Security and supply-chain posture | 12 | 80 | 9.60 | lockfile present; secret or dependency scan tooling found |
+| Security and supply-chain posture | 12 | 86 | 10.32 | lockfile present; secret or dependency scan tooling found |
 | Code shape and semantic surface | 12 | 90 | 10.80 | largest authored code file: crates/domain/src/lib.rs (57 LOC); copy-code advisory classes found: 1 (advisory only, no score impact) |
 | Data truth and workflow safety | 8 | 85 | 6.80 | database surface present; structured db boundary manifest present |
-| Observability and repair evidence | 8 | 81 | 6.48 | ops/observability directory present; repair receipts or raw artifact language found |
-| Context economy and agent instructions | 7 | 93 | 6.51 | root `AGENTS.md` present; root `AGENTS.md` stays short |
+| Observability and repair evidence | 8 | 93 | 7.44 | ops/observability directory present; repair receipts or raw artifact language found |
+| Context economy and agent instructions | 7 | 100 | 7.00 | root `AGENTS.md` present; root `AGENTS.md` stays short |
 | Jankurai tool adoption and CI replacement | 7 | 18 | 1.26 | control-plane files present; applicable=15 |
 | Python containment and polyglot hygiene | 4 | 100 | 4.00 | no Python files in scope |
 | Build speed signals | 4 | 80 | 3.20 | build acceleration markers found; targeted test/build commands found |
@@ -161,28 +161,7 @@ No audited runtime boundary reclassifications declared.
 
 ## Findings
 
-1. `medium` `security` `.github/workflows/jankurai.yml`
-   Rule: `HLT-016-SUPPLY-CHAIN-DRIFT`
-   Check: `HLT-016-SUPPLY-CHAIN-DRIFT:security` `soft` confidence `0.76`
-   Route: TLR `Security, secrets, agency`, lane `security`, owner `ops`
-   Docs: `docs/audit-rubric.md#top-level-risk-mapping`
-   Reason: `Security and supply-chain posture` scored 80 below the standard floor of 85
-   Fix: wire secret, dependency, provenance, and workflow scans into an operational CI lane
-   Rerun: `just security`
-   Fingerprint: `sha256:3e21704bc51e05ff9b3194cbc4eea62a77cce19f572ea9056e29ca3ce474c7bd`
-   Evidence: lockfile present, secret or dependency scan tooling found, provenance/SBOM tooling found, workflow linting tooling found
-2. `high` `security` `.github/workflows/jankurai.yml:18`
-   Rule: `HLT-024-AGENT-TOOL-SUPPLY-GAP`
-   Check: `HLT-024-AGENT-TOOL-SUPPLY-GAP:security` `hard` confidence `0.88`
-   Route: TLR `Security, secrets, agency`, lane `security`, owner `ops`
-   Docs: `docs/audit-rubric.md#top-level-risk-mapping`
-   Matched term: `agent tool supply`
-   Reason: agent tool supply-chain changes alter execution authority
-   Fix: pin and review agent tools, MCP servers, hooks, and rule files; keep untrusted tool output separate from trusted policy
-   Rerun: `just security`
-   Fingerprint: `sha256:a0b183cccf351e772870fdea98ef049ff39ef4dae945f0e6a4dab65c82f50bd6`
-   Evidence: runs-on: ubuntu-latest
-3. `medium` `proof` `Justfile`
+1. `medium` `proof` `Justfile`
    Rule: `HLT-018-PERF-CONCURRENCY-DRIFT`
    Check: `HLT-018-PERF-CONCURRENCY-DRIFT:proof` `soft` confidence `0.76`
    Route: TLR `Verification`, lane `fast`, owner `workspace`
@@ -192,16 +171,6 @@ No audited runtime boundary reclassifications declared.
    Rerun: `just fast`
    Fingerprint: `sha256:2f2531223d7f7036c20d44b58cd52e64aa53ffd6cb85e01e541c1feff0c09cb2`
    Evidence: build acceleration markers found, targeted test/build commands found, locked dependency graph present, CI cache hint found
-4. `medium` `observability` `docs/testing.md`
-   Rule: `HLT-017-OPAQUE-OBSERVABILITY`
-   Check: `HLT-017-OPAQUE-OBSERVABILITY:observability` `soft` confidence `0.76`
-   Route: TLR `Repair`, lane `observability`, owner `standard`
-   Docs: `agent/JANKURAI_STANDARD.md#repair-receipts`
-   Reason: `Observability and repair evidence` scored 81 below the standard floor of 85
-   Fix: add structured errors, telemetry, and repair receipts that tell the next agent where to rerun proof
-   Rerun: `just score`
-   Fingerprint: `sha256:32a557e34c3317159b29be5db73dbff23f456d7ff2cff22b9363c020f56a593c`
-   Evidence: ops/observability directory present, repair receipts or raw artifact language found, agent-friendly exception pattern found, repair-hint and receipt convention are documented
 
 ## Policy
 
@@ -213,9 +182,3 @@ No audited runtime boundary reclassifications declared.
 
 1. `medium` `HLT-018-PERF-CONCURRENCY-DRIFT` `Justfile` - add fast deterministic build/test targets, caches, and narrow proof lanes for agent iteration
    Route: `Verification`/`fast`
-2. `medium` `HLT-017-OPAQUE-OBSERVABILITY` `docs/testing.md` - add structured errors, telemetry, and repair receipts that tell the next agent where to rerun proof
-   Route: `Repair`/`observability`
-3. `high` `HLT-024-AGENT-TOOL-SUPPLY-GAP` `.github/workflows/jankurai.yml` - pin and review agent tools, MCP servers, hooks, and rule files; keep untrusted tool output separate from trusted policy
-   Route: `Security, secrets, agency`/`security`
-4. `medium` `HLT-016-SUPPLY-CHAIN-DRIFT` `.github/workflows/jankurai.yml` - wire secret, dependency, provenance, and workflow scans into an operational CI lane
-   Route: `Security, secrets, agency`/`security`
