@@ -1,17 +1,17 @@
 {
-  "report_fingerprint": "sha256:6067f551f800e76f9006b3bd9e59b7c342b36b0f313e757ab8e5ac6fac110cd9",
-  "input_fingerprint": "sha256:999b6ddb1a208b8ce9e1a27bee909edfb8a520772d057cc9598f0286da87574d",
-  "policy_fingerprint": "sha256:d3d4e9216bf89c824b97191fc7df61ec421867dd5fd0d7a6c3fb33527d0b403a",
+  "report_fingerprint": "sha256:a50e877574ddcaa93dc3213e63c3dc70169c2a2d0d9dbae50a171691701dc5b1",
+  "input_fingerprint": "sha256:f667afe294febcf6f38c75de26f741b2adce28d8650914201e30fa0a926e8cbf",
+  "policy_fingerprint": "sha256:2e02fe1c1919de94a47a99164c962683a934c73ca5bb30bec62384f7b17fe742",
   "manifest_fingerprints": {
-    "owner_map": "sha256:92ea712948aa46616933498f0bd2e6e1c5c23e92f30f15c7bba78da4a47e9f65",
-    "test_map": "sha256:238d54e41e27babcc19f8fe7c4006dc595a75887a2d78b17440942227b7a7f8e",
-    "generated_zones": "sha256:4abfb477fffea6a8188770acedaa56ead313947c05c107b74a5644345354723e",
-    "boundaries": "sha256:2a2cd2519c7873fb9dd1f7421225441e47f9aea1e38d1e48e8a4979bc63ea37c",
-    "proof_lanes": "sha256:93f0fb25b35cda8ac7f89b97d578749c3dcca83d92605ae9abfea1c4f6b15293",
+    "owner_map": "sha256:d349a793878b8674307a723b202ea3e7df856a8797e410df744c69afdc874d32",
+    "test_map": "sha256:a075ce1906ec5b0bbd45c88ebdace15dd5e1e535f244646d77c2426958e7072b",
+    "generated_zones": "sha256:5fe64fb9ed205880813ac22f03d735a837fa350cb8bb1dda9d306974b6d9f079",
+    "boundaries": "sha256:2484a7c19b3a44402c72081e2e6bcf0d74bcc1125d073f07a7392c250068b581",
+    "proof_lanes": "sha256:814bb136a5b3156828133b2ea84b438315c1347841369fa5eb5c067daf66a067",
     "standard_version": "sha256:27e5d92b64d86aacffcf8461e47e810188bca4716aaa6a2d1f74140d65ad220e"
   },
   "dirty_worktree": true,
-  "generated_at": "1781223445",
+  "generated_at": "1781228554",
   "schema_url": "schemas/repo-score.schema.json",
   "standard": "jankurai",
   "standard_version": "0.9.0",
@@ -25,23 +25,23 @@
   "conformance_decision": "pass",
   "conformance_blockers": [],
   "repo": ".",
-  "run_id": "1781223445",
-  "started_at": "1781223445",
-  "elapsed_ms": 247,
+  "run_id": "1781228554",
+  "started_at": "1781228554",
+  "elapsed_ms": 441,
   "scope": {
     "mode": "full",
     "paths": []
   },
-  "score": 89,
-  "raw_score": 89,
+  "score": 86,
+  "raw_score": 86,
   "decision": {
     "status": "advisory",
     "minimum_score": 85,
     "passed": true,
     "hard_findings": 0,
-    "soft_findings": 1,
+    "soft_findings": 3,
     "ratchet": {
-      "baseline_score": 89,
+      "baseline_score": 86,
       "allowed_drop": 0,
       "passed": true,
       "score_delta": 0,
@@ -54,7 +54,7 @@
     }
   },
   "git": {
-    "head": "10fe1ec",
+    "head": "4251a7f",
     "base": null,
     "changed_files": 0,
     "mode": "full",
@@ -63,14 +63,8 @@
   "policy": {
     "path": "./agent/audit-policy.toml",
     "minimum_score": 85,
-    "fail_on": [
-      "critical",
-      "high"
-    ],
-    "advisory_on": [
-      "medium",
-      "low"
-    ],
+    "fail_on": [],
+    "advisory_on": [],
     "mode": "advisory",
     "standard_version": "0.9.0",
     "auditor_version": "1.6.10",
@@ -276,12 +270,8 @@
         "owner map present",
         "test/proof routing map present",
         "local `AGENTS.md` file(s)",
-        "reference-profile cell `domain` is canonical",
-        "reference-profile cell `domain` has local AGENTS.md guidance",
         "reference-profile cell `contracts` is canonical",
         "reference-profile cell `contracts` has local AGENTS.md guidance",
-        "reference-profile cell `db` is canonical",
-        "reference-profile cell `db` has local AGENTS.md guidance",
         "reference-profile cell `ops` is canonical",
         "reference-profile cell `ops` has local AGENTS.md guidance",
         "root `README.md` routes to workspace layout",
@@ -298,7 +288,6 @@
       "evidence": [
         "contract surface found",
         "generated contract artifacts found",
-        "polyglot boundary layout present",
         "boundary manifest present",
         "machine-readable schemas present",
         "Rust typed boundary helpers found",
@@ -315,7 +304,6 @@
       "evidence": [
         "one-command setup/validation lane found",
         "deterministic fast lane found",
-        "test runner present in automation surface",
         "GitHub workflow files present",
         "test/proof routing map present",
         "jankurai audit lane found in CI",
@@ -329,17 +317,16 @@
     {
       "name": "Security and supply-chain posture",
       "weight": 12,
-      "score": 86,
-      "weighted_points": 10.32,
+      "score": 80,
+      "weighted_points": 9.6,
       "evidence": [
         "lockfile present",
         "secret or dependency scan tooling found",
         "provenance/SBOM tooling found",
         "workflow linting tooling found",
         "security lane present",
-        "canonical security lane wrapper present",
         "agent-readiness audit gate found in CI",
-        "rust bad-behavior advisory signals: 1",
+        "rust bad-behavior advisory signals: 16",
         "secret scanning command is operational"
       ],
       "notes": []
@@ -347,13 +334,13 @@
     {
       "name": "Code shape and semantic surface",
       "weight": 12,
-      "score": 90,
-      "weighted_points": 10.8,
+      "score": 100,
+      "weighted_points": 12.0,
       "evidence": [
-        "largest authored code file: crates/domain/src/lib.rs (57 LOC)",
-        "copy-code advisory classes found: 1 (advisory only, no score impact)",
+        "largest authored code file: crates/jekko-plugin-api/src/manifest.rs (196 LOC)",
+        "most code files stay under 300 LOC",
         "authored code stays below hard LOC limits with no shape markers",
-        "rust bad-behavior advisory signals: 1",
+        "rust bad-behavior advisory signals: 16",
         "no hard bad-behavior findings across detector-backed language families"
       ],
       "notes": []
@@ -361,22 +348,21 @@
     {
       "name": "Data truth and workflow safety",
       "weight": 8,
-      "score": 85,
-      "weighted_points": 6.8,
+      "score": 60,
+      "weighted_points": 4.8,
       "evidence": [
-        "database surface present",
         "structured db boundary manifest present",
-        "db boundary routes roots, migrations, and constraints",
-        "migration directory present"
+        "db boundary routes roots, migrations, and constraints"
       ],
       "notes": []
     },
     {
       "name": "Observability and repair evidence",
       "weight": 8,
-      "score": 93,
-      "weighted_points": 7.44,
+      "score": 100,
+      "weighted_points": 8.0,
       "evidence": [
+        "observability libraries or patterns found",
         "ops/observability directory present",
         "repair receipts or raw artifact language found",
         "repair queue schema is present",
@@ -405,12 +391,12 @@
     {
       "name": "Jankurai tool adoption and CI replacement",
       "weight": 7,
-      "score": 18,
-      "weighted_points": 1.26,
+      "score": 26,
+      "weighted_points": 1.82,
       "evidence": [
         "control-plane files present",
         "applicable=15",
-        "configured=6",
+        "configured=12",
         "ci_evidence=0",
         "artifact_verified=0"
       ],
@@ -436,14 +422,10 @@
     {
       "name": "Build speed signals",
       "weight": 4,
-      "score": 80,
-      "weighted_points": 3.2,
+      "score": 30,
+      "weighted_points": 1.2,
       "evidence": [
-        "build acceleration markers found",
-        "targeted test/build commands found",
-        "locked dependency graph present",
-        "CI cache hint found",
-        "explicit cache marker plus narrow per-package target found"
+        "locked dependency graph present"
       ],
       "notes": []
     }
@@ -454,6 +436,7 @@
     "missing_categories": [],
     "evidence": {
       "accessibility": [
+        ".jankurai/repo-score.json",
         "agent/repo-score.json",
         "agent/repo-score.md"
       ],
@@ -468,6 +451,7 @@
       "layout_stability": [],
       "playwright_visual": [],
       "storybook": [
+        ".jankurai/repo-score.json",
         "agent/repo-score.json"
       ],
       "visual_review": []
@@ -476,7 +460,7 @@
   "tool_adoption": {
     "control_plane_present": true,
     "applicable_count": 15,
-    "configured_count": 6,
+    "configured_count": 12,
     "ci_evidence_count": 0,
     "artifact_verified_count": 0,
     "replaced_count": 0,
@@ -484,7 +468,7 @@
       {
         "id": "audit-ci",
         "category": "audit",
-        "mode": "auto",
+        "mode": "advisory",
         "applicable": true,
         "status": "configured",
         "replaced_tools": [
@@ -492,7 +476,7 @@
           "ad hoc score gates"
         ],
         "evidence": [
-          "mode=auto",
+          "mode=advisory",
           "tool-adoption config entry present"
         ],
         "missing": [
@@ -508,7 +492,7 @@
       {
         "id": "proof-routing",
         "category": "proof",
-        "mode": "auto",
+        "mode": "advisory",
         "applicable": true,
         "status": "configured",
         "replaced_tools": [
@@ -516,7 +500,7 @@
           "manual proof receipts"
         ],
         "evidence": [
-          "mode=auto",
+          "mode=advisory",
           "tool-adoption config entry present"
         ],
         "missing": [
@@ -535,16 +519,16 @@
         "category": "proof",
         "mode": "auto",
         "applicable": true,
-        "status": "missing",
+        "status": "configured",
         "replaced_tools": [
           "manual changed-surface routing",
           "ad hoc proof obligation lists"
         ],
         "evidence": [
-          "mode=auto"
+          "mode=auto",
+          "tool-adoption config entry present"
         ],
         "missing": [
-          "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
         "local_command": "jankurai proofbind verify . --changed-from origin/main",
@@ -559,16 +543,16 @@
         "category": "proof",
         "mode": "auto",
         "applicable": true,
-        "status": "missing",
+        "status": "configured",
         "replaced_tools": [
           "line-only coverage review",
           "manual in-diff mutation review"
         ],
         "evidence": [
-          "mode=auto"
+          "mode=auto",
+          "tool-adoption config entry present"
         ],
         "missing": [
-          "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
         "local_command": "jankurai proofmark rust . --obligations target/jankurai/proofbind/obligations.json",
@@ -605,7 +589,7 @@
       {
         "id": "security",
         "category": "security",
-        "mode": "auto",
+        "mode": "advisory",
         "applicable": true,
         "status": "configured",
         "replaced_tools": [
@@ -614,7 +598,7 @@
           "SBOM/provenance"
         ],
         "evidence": [
-          "mode=auto",
+          "mode=advisory",
           "tool-adoption config entry present"
         ],
         "missing": [
@@ -629,19 +613,19 @@
       {
         "id": "ci-bad-behavior",
         "category": "security",
-        "mode": "auto",
+        "mode": "advisory",
         "applicable": true,
-        "status": "missing",
+        "status": "configured",
         "replaced_tools": [
           "mutable workflow refs",
           "secret echo/debug workflow checks",
           "non-blocking security scans"
         ],
         "evidence": [
-          "mode=auto"
+          "mode=advisory",
+          "tool-adoption config entry present"
         ],
         "missing": [
-          "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
         "local_command": "cargo test -p jankurai --test language_bad_behavior",
@@ -653,19 +637,19 @@
       {
         "id": "git-bad-behavior",
         "category": "audit",
-        "mode": "auto",
+        "mode": "advisory",
         "applicable": true,
-        "status": "missing",
+        "status": "configured",
         "replaced_tools": [
           "destructive git automation",
           "force-push release scripts",
           "hidden stash-based state"
         ],
         "evidence": [
-          "mode=auto"
+          "mode=advisory",
+          "tool-adoption config entry present"
         ],
         "missing": [
-          "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
         "local_command": "cargo test -p jankurai --test language_bad_behavior",
@@ -679,17 +663,17 @@
         "category": "release",
         "mode": "auto",
         "applicable": true,
-        "status": "missing",
+        "status": "configured",
         "replaced_tools": [
           "manual release checklist",
           "ad hoc tag and artifact review",
           "manual provenance review"
         ],
         "evidence": [
-          "mode=auto"
+          "mode=auto",
+          "tool-adoption config entry present"
         ],
         "missing": [
-          "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
         "local_command": "cargo test -p jankurai --test language_bad_behavior",
@@ -743,16 +727,16 @@
         "category": "contract",
         "mode": "auto",
         "applicable": true,
-        "status": "configured",
+        "status": "missing",
         "replaced_tools": [
           "handwritten contract drift checks",
           "openapi diff"
         ],
         "evidence": [
-          "mode=auto",
-          "tool-adoption config entry present"
+          "mode=auto"
         ],
         "missing": [
+          "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
         "local_command": "jankurai audit . --mode advisory --json .jankurai/repo-score.json --md .jankurai/repo-score.md",
@@ -871,14 +855,14 @@
       {
         "id": "agent-tool-supply",
         "category": "security",
-        "mode": "auto",
+        "mode": "advisory",
         "applicable": true,
         "status": "configured",
         "replaced_tools": [
           "manual MCP/tool trust review"
         ],
         "evidence": [
-          "mode=auto",
+          "mode=advisory",
           "tool-adoption config entry present"
         ],
         "missing": [
@@ -896,15 +880,15 @@
         "category": "release",
         "mode": "auto",
         "applicable": true,
-        "status": "missing",
+        "status": "configured",
         "replaced_tools": [
           "manual launch checklist"
         ],
         "evidence": [
-          "mode=auto"
+          "mode=auto",
+          "tool-adoption config entry present"
         ],
         "missing": [
-          "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
         "local_command": "jankurai audit . --mode advisory --json .jankurai/repo-score.json --md .jankurai/repo-score.md",
@@ -919,15 +903,15 @@
         "category": "release",
         "mode": "auto",
         "applicable": true,
-        "status": "missing",
+        "status": "configured",
         "replaced_tools": [
           "manual spend review"
         ],
         "evidence": [
-          "mode=auto"
+          "mode=auto",
+          "tool-adoption config entry present"
         ],
         "missing": [
-          "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
         "local_command": "jankurai audit . --mode advisory --json .jankurai/repo-score.json --md .jankurai/repo-score.md",
@@ -962,14 +946,20 @@
       "ci_evidence_count": 0,
       "ci_evidence_tools": [],
       "config_present": true,
-      "configured_count": 6,
+      "configured_count": 12,
       "configured_tools": [
         "audit-ci",
         "proof-routing",
+        "proofbind",
+        "proofmark-rust",
         "security",
-        "contract-drift",
+        "ci-bad-behavior",
+        "git-bad-behavior",
+        "release-bad-behavior",
         "rust-witness",
-        "agent-tool-supply"
+        "agent-tool-supply",
+        "release-readiness",
+        "cost-budget"
       ],
       "control_plane_present": true
     },
@@ -998,10 +988,10 @@
   "copy_code": {
     "schema_version": "1.1.0",
     "generated_by": "jankurai copy-code",
-    "generated_at": "2026-06-12T00:17:25.028657935+00:00",
+    "generated_at": "2026-06-12T01:42:34.206384511+00:00",
     "repo": ".",
     "auditor_version": "1.6.10",
-    "status": "review",
+    "status": "pass",
     "policy": {
       "active_source_only": true,
       "include_tests": false,
@@ -1036,65 +1026,22 @@
       ]
     },
     "summary": {
-      "files_scanned": 69,
-      "files_considered": 2,
-      "active_files": 2,
+      "files_scanned": 68,
+      "files_considered": 5,
+      "active_files": 5,
       "exact_file_classes": 0,
       "hard_classes": 0,
-      "warning_classes": 1,
+      "warning_classes": 0,
       "hard_instances": 0,
-      "warning_instances": 3,
-      "duplicate_lines": 1,
-      "duplicate_tokens": 2,
-      "duplicate_bytes": 20,
-      "total_redundant_lines": 2,
-      "total_redundant_tokens": 4,
-      "total_redundant_bytes": 40
+      "warning_instances": 0,
+      "duplicate_lines": 0,
+      "duplicate_tokens": 0,
+      "duplicate_bytes": 0,
+      "total_redundant_lines": 0,
+      "total_redundant_tokens": 0,
+      "total_redundant_bytes": 0
     },
-    "classes": [
-      {
-        "id": "copy-code-body-rust-0a76d27a920f262f",
-        "kind": "exact_unit_different_name",
-        "severity": "warning",
-        "confidence": "medium",
-        "language": "rust",
-        "duplicate_lines": 1,
-        "duplicate_tokens": 2,
-        "duplicate_bytes": 20,
-        "instance_count": 3,
-        "total_redundant_lines": 2,
-        "total_redundant_tokens": 4,
-        "total_redundant_bytes": 40,
-        "effective_severity": "warning",
-        "hard_fail": false,
-        "fingerprint": "bcf83229c5e78979",
-        "reason": "same body appears under different names across files",
-        "recommended_action": "choose one owner for the shared body or intentionally differentiate the behavior",
-        "instances": [
-          {
-            "path": "crates/domain/src/lib.rs",
-            "language": "rust",
-            "start_line": 24,
-            "end_line": 25,
-            "unit_name": "repair_hint"
-          },
-          {
-            "path": "crates/domain/src/lib.rs",
-            "language": "rust",
-            "start_line": 33,
-            "end_line": 34,
-            "unit_name": "common_fixes"
-          },
-          {
-            "path": "crates/domain/src/lib.rs",
-            "language": "rust",
-            "start_line": 50,
-            "end_line": 51,
-            "unit_name": "fmt"
-          }
-        ]
-      }
-    ],
+    "classes": [],
     "notes": [
       "hard classes are limited to exact active-source file matches and substantial exact same-name units",
       "warning classes include same-body different-name units and token/block duplication",
@@ -1102,8 +1049,8 @@
     ]
   },
   "profile_structure": {
-    "applicable_count": 4,
-    "canonical_count": 4,
+    "applicable_count": 2,
+    "canonical_count": 2,
     "noncanonical_count": 0,
     "guidance_missing_count": 0,
     "cells": [
@@ -1142,20 +1089,18 @@
       },
       {
         "id": "domain",
-        "applicable": true,
-        "status": "canonical",
+        "applicable": false,
+        "status": "not_applicable",
         "canonical_path": "crates/domain/",
-        "detected_paths": [
-          "crates/domain"
-        ],
+        "detected_paths": [],
         "aliases": [
           "domain/",
           "core/"
         ],
-        "guidance_status": "present",
+        "guidance_status": "not_required",
         "owner": "crates/domain",
         "proof_lane": "unit / property tests",
-        "agent_fix": "keep `crates/domain/AGENTS.md` aligned with owns / forbidden / proof lane guidance"
+        "agent_fix": "no action"
       },
       {
         "id": "application",
@@ -1227,21 +1172,19 @@
       },
       {
         "id": "db",
-        "applicable": true,
-        "status": "canonical",
+        "applicable": false,
+        "status": "not_applicable",
         "canonical_path": "db/",
-        "detected_paths": [
-          "db"
-        ],
+        "detected_paths": [],
         "aliases": [
           "migrations/",
           "constraints/",
           "sql/"
         ],
-        "guidance_status": "present",
+        "guidance_status": "not_required",
         "owner": "db",
         "proof_lane": "migration / constraint tests",
-        "agent_fix": "keep `db/AGENTS.md` aligned with owns / forbidden / proof lane guidance"
+        "agent_fix": "no action"
       },
       {
         "id": "python-ai",
@@ -1286,18 +1229,9 @@
       }
     ],
     "evidence": {
-      "applicable_count": 4,
-      "canonical_count": 4,
+      "applicable_count": 2,
+      "canonical_count": 2,
       "detected_cells": [
-        {
-          "canonical_path": "crates/domain/",
-          "detected_paths": [
-            "crates/domain"
-          ],
-          "guidance_status": "present",
-          "id": "domain",
-          "status": "canonical"
-        },
         {
           "canonical_path": "contracts/",
           "detected_paths": [
@@ -1305,15 +1239,6 @@
           ],
           "guidance_status": "present",
           "id": "contracts",
-          "status": "canonical"
-        },
-        {
-          "canonical_path": "db/",
-          "detected_paths": [
-            "db"
-          ],
-          "guidance_status": "present",
-          "id": "db",
           "status": "canonical"
         },
         {
@@ -1335,39 +1260,102 @@
   "findings": [
     {
       "severity": "medium",
+      "category": "security",
+      "path": ".github/workflows/jankurai.yml",
+      "problem": "`Security and supply-chain posture` scored 80 below the standard floor of 85",
+      "agent_fix": "wire secret, dependency, provenance, and workflow scans into an operational CI lane",
+      "evidence": [
+        "lockfile present",
+        "secret or dependency scan tooling found",
+        "provenance/SBOM tooling found",
+        "workflow linting tooling found"
+      ],
+      "check_id": "HLT-016-SUPPLY-CHAIN-DRIFT:security",
+      "hardness": "soft",
+      "confidence": 0.76,
+      "evidence_kind": "workflow-command",
+      "rerun_command": "just security",
+      "fingerprint": "sha256:3e21704bc51e05ff9b3194cbc4eea62a77cce19f572ea9056e29ca3ce474c7bd",
+      "rule_id": "HLT-016-SUPPLY-CHAIN-DRIFT",
+      "tlr": "Security, secrets, agency",
+      "lane": "security",
+      "docs_url": "docs/audit-rubric.md#top-level-risk-mapping",
+      "owner": "ci-release"
+    },
+    {
+      "severity": "medium",
       "category": "proof",
       "path": "Justfile",
-      "problem": "`Build speed signals` scored 80 below the standard floor of 85",
+      "problem": "`Build speed signals` scored 30 below the standard floor of 85",
       "agent_fix": "add fast deterministic build/test targets, caches, and narrow proof lanes for agent iteration",
       "evidence": [
-        "build acceleration markers found",
-        "targeted test/build commands found",
-        "locked dependency graph present",
-        "CI cache hint found"
+        "locked dependency graph present"
       ],
       "check_id": "HLT-018-PERF-CONCURRENCY-DRIFT:proof",
       "hardness": "soft",
       "confidence": 0.76,
       "evidence_kind": "repository-scan",
       "rerun_command": "just fast",
-      "fingerprint": "sha256:2f2531223d7f7036c20d44b58cd52e64aa53ffd6cb85e01e541c1feff0c09cb2",
+      "fingerprint": "sha256:5a2a647775dcb2bfabb2b25a7bc50806600cb3d9e0da806eb6ff5379b36f84c5",
       "rule_id": "HLT-018-PERF-CONCURRENCY-DRIFT",
       "tlr": "Verification",
       "lane": "fast",
       "docs_url": "docs/testing.md",
-      "owner": "workspace"
+      "owner": "ci-release"
+    },
+    {
+      "severity": "medium",
+      "category": "data",
+      "path": "db/",
+      "problem": "`Data truth and workflow safety` scored 60 below the standard floor of 85",
+      "agent_fix": "move durable truth into migrations, constraints, adapters, and application-owned transactions",
+      "evidence": [
+        "structured db boundary manifest present",
+        "db boundary routes roots, migrations, and constraints"
+      ],
+      "check_id": "HLT-006-DIRECT-DB-WRONG-LAYER:data",
+      "hardness": "soft",
+      "confidence": 0.76,
+      "evidence_kind": "sql",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:bc3c154999ceeadf008cf312a5b1205941d2a5bc9868961a1358cefa07b821ae",
+      "rule_id": "HLT-006-DIRECT-DB-WRONG-LAYER",
+      "tlr": "Contracts/data",
+      "lane": "db",
+      "docs_url": "docs/audit-rubric.md#required-shape",
+      "owner": "data"
     }
   ],
   "agent_fix_queue": [
+    {
+      "path": "db/",
+      "priority": "medium",
+      "rule_id": "HLT-006-DIRECT-DB-WRONG-LAYER",
+      "tlr": "Contracts/data",
+      "lane": "db",
+      "owner": "data",
+      "task": "move durable truth into migrations, constraints, adapters, and application-owned transactions",
+      "why": "`Data truth and workflow safety` scored 60 below the standard floor of 85"
+    },
     {
       "path": "Justfile",
       "priority": "medium",
       "rule_id": "HLT-018-PERF-CONCURRENCY-DRIFT",
       "tlr": "Verification",
       "lane": "fast",
-      "owner": "workspace",
+      "owner": "ci-release",
       "task": "add fast deterministic build/test targets, caches, and narrow proof lanes for agent iteration",
-      "why": "`Build speed signals` scored 80 below the standard floor of 85"
+      "why": "`Build speed signals` scored 30 below the standard floor of 85"
+    },
+    {
+      "path": ".github/workflows/jankurai.yml",
+      "priority": "medium",
+      "rule_id": "HLT-016-SUPPLY-CHAIN-DRIFT",
+      "tlr": "Security, secrets, agency",
+      "lane": "security",
+      "owner": "ci-release",
+      "task": "wire secret, dependency, provenance, and workflow scans into an operational CI lane",
+      "why": "`Security and supply-chain posture` scored 80 below the standard floor of 85"
     }
   ]
 }
